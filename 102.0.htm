@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Star River 101.0 - Global Official</title>
+    <style>
+        :root { 
+            --main: #00d2ff; --main-glow: rgba(0, 210, 255, 0.4);
+            --vip: #9d50bb; --bg: #000; 
+            --card: rgba(22, 22, 26, 0.96); 
+            --success: #00ffa3; --gold: #fcc200; --danger: #ff4d4d;
+        }
+        
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+        
+        body { 
+            margin: 0; background: var(--bg); color: #fff; 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; width: 100vw; overflow: hidden; 
+        }
+
+        .quantum-bg { position: absolute; width: 100%; height: 100%; z-index: -1; background: #000; overflow: hidden; }
+        .nebula {
+            position: absolute; width: 150%; height: 150%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 210, 255, 0.2) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(157, 80, 187, 0.15) 0%, transparent 40%);
+            filter: blur(80px); animation: drift 15s infinite alternate ease-in-out;
+        }
+        @keyframes drift { from { transform: scale(1) rotate(0deg); } to { transform: scale(1.1) rotate(5deg); } }
+
+        #app { 
+            width: 92%; max-width: 380px; height: 90vh; max-height: 840px; 
+            background: var(--card); backdrop-filter: blur(60px) saturate(200%);
+            border-radius: 50px; border: 1px solid rgba(255,255,255,0.15);
+            position: relative; overflow: hidden; display: flex; flex-direction: column;
+            box-shadow: 0 50px 150px rgba(0,0,0,1);
+        }
+        
+        /* 導覽列 */
+        .nav { display: flex; justify-content: space-between; align-items: center; padding: 45px 24px 15px; z-index: 20; }
+        .nav-btn { 
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); 
+            color: #fff; padding: 10px 16px; border-radius: 16px; cursor: pointer; 
+            font-size: 13px; transition: 0.3s; visibility: hidden;
+        }
+        .nav-btn:active { transform: scale(0.9); }
+        .logo { font-size: 10px; font-weight: 900; letter-spacing: 5px; color: var(--main); }
+
+        .screen { display: none; flex-direction: column; flex: 1; padding: 0 30px 30px; animation: slideUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; overflow-y: auto; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { font-size: 28px; font-weight: 800; margin: 0 0 8px; }
+        .subtitle { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 25px; line-height: 1.5; }
+        
+        .form-input { 
+            width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; padding: 20px; border-radius: 22px; font-size: 16px; margin-bottom: 15px; transition: 0.3s;
+        }
+        .form-input:focus { border-color: var(--main); background: rgba(255,255,255,0.12); }
+
+        .cta-btn { 
+            background: linear-gradient(135deg, var(--main), #0077ff); color: #000; 
+            padding: 22px; border-radius: 28px; border: none; font-size: 18px; 
+            font-weight: 900; cursor: pointer; margin-bottom: 12px; transition: 0.3s; width: 100%;
+        }
+        .cta-btn:active { transform: scale(0.96); }
+        .cta-btn:disabled { background: #222; color: #555; box-shadow: none; cursor: not-allowed; opacity: 0.5; }
+
+        .info-card { background: rgba(255,255,255,0.03); border-radius: 30px; padding: 22px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 15px; }
+        .price-hero { font-size: 64px; font-weight: 900; text-align: center; color: var(--main); margin: 5px 0; text-shadow: 0 0 30px var(--main-glow); }
+        .label-hint { font-size: 11px; color: var(--main); font-weight: 800; display: block; margin-bottom: 8px; margin-left: 5px; }
+
+        .invoice-paper {
+            background: #fff; color: #000; padding: 25px; border-radius: 2px;
+            font-family: 'Courier New', Courier, monospace; font-size: 12px; line-height: 1.6;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8); position: relative; margin-top: 10px;
+            animation: printIn 0.8s ease-out;
+        }
+        @keyframes printIn { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .inv-row { display: flex; justify-content: space-between; margin: 4px 0; border-bottom: 1px dashed #ddd; padding-bottom: 2px; }
+    </style>
+</head>
+<body>
+
+<div class="quantum-bg"><div class="nebula"></div></div>
+
+<div id="app">
+    <div class="nav">
+        <button id="bBtn" class="nav-btn" onclick="goBack()">🔙 返回</button>
+        <div class="logo">STAR RIVER 102.0</div>
+        <button id="hBtn" class="nav-btn" onclick="location.reload()">🏠</button>
+    </div>
+
+    <div id="v_start" class="screen" style="display: flex;">
+        <div style="text-align:center; margin-top: 5px; margin-bottom: 10px;">
+            <div style="font-size: 70px;">🌌</div>
+            <h2 style="margin-top:10px;">星河智慧停車繳費機</h2>
+            <div class="subtitle"><br>您好，歡迎使用自動繳費機<br><br>系統製作：新莊柯瑞<br>系統製造：2026/04/25</div>
+        </div>
+        <button class="cta-btn" onclick="u.isVip=false; navigateTo('v_main')">一般訪客進入</button>
+        <button class="cta-btn" style="background:var(--vip); color:#fff;" onclick="navigateTo('v_login')">會員登入（ 75折優惠 ）
+</button>
+    </div>
+
+    <div id="v_login" class="screen">
+        <h2>會員登入</h2>
+        <div class="subtitle">登入以自動套用專屬 75 折優惠</div>
+        <input type="text" id="lAcc" class="form-input" placeholder="會員帳號">
+        <input type="password" id="lPwd" class="form-input" placeholder="會員密碼">
+        <button class="cta-btn" style="margin-top:auto;" onclick="handleLogin()">認證並登入</button>
+    </div>
+
+    <div id="v_main" class="screen">
+        <h2>車牌辨識</h2>
+        <input type="text" id="plateNo" class="form-input" style="font-size:32px; font-weight:900; text-align:center; color:var(--main);" placeholder="您的車牌">
+        <div class="info-card" style="display: flex; flex-direction: column; gap: 15px;">
+            <div>
+                <span class="label-hint">請輸入 入場時間</span>
+                <input type="datetime-local" id="tIn" class="form-input" style="margin-bottom:0;">
+            </div>
+            <div>
+                <span class="label-hint">請輸入 出場時間</span>
+                <input type="datetime-local" id="tOut" class="form-input" style="margin-bottom:0;">
+            </div>
+        </div>
+        <button class="cta-btn" onclick="audit()">下一步：結算</button>
+    </div>
+
+    <div id="v_bill" class="screen">
+        <h2>確認清單</h2>
+        <div class="info-card">
+            <div class="inv-row"><span>車牌號碼</span><b id="dispPlate">--</b></div>
+            <div class="inv-row" style="flex-direction:column; border:none; gap:5px;">
+                <span style="font-size:10px; color:var(--main);">入場時間</span>
+                <b id="dispIn" style="font-size:13px;">--</b>
+            </div>
+            <div class="inv-row" style="flex-direction:column; border:none; gap:5px; margin-top:5px;">
+                <span style="font-size:10px; color:var(--main);">出場時間</span>
+                <b id="dispOut" style="font-size:13px;">--</b>
+            </div>
+            <div class="inv-row" style="margin-top:10px;"><span>停留時數</span><b id="dispHr">--</b></div>
+            <div class="inv-row"><span>費率標準</span><span id="dispRate">一般費率</span></div>
+        </div>
+        <div class="price-hero" id="finalPrice">$0</div>
+        <button class="cta-btn" onclick="navigateTo('v_pay_type')">前往支付</button>
+    </div>
+
+    <div id="v_pay_type" class="screen">
+        <h2>選擇支付</h2>
+        <button class="cta-btn" onclick="u.payType='信用卡'; navigateTo('v_credit')">💳 信用卡 快速支付</button>
+        <button class="cta-btn" style="background:var(--gold); color:#000;" onclick="u.payType='現金'; initCash()">🪙 現金付款</button>
+    </div>
+
+    <div id="v_credit" class="screen">
+        <h2>信用卡 快速支付</h2>
+        <div class="subtitle">應繳金額：$<span id="cTotal">0</span></div>
+        <input type="text" id="cName" class="form-input" placeholder="持卡人姓名" oninput="validateCredit()">
+        <input type="text" id="cNo" class="form-input" maxlength="16" placeholder="16位信用卡號" oninput="this.value=this.value.replace(/\D/g,''); validateCredit();">
+        <button id="creditSubmit" class="cta-btn" style="margin-top:auto;" disabled onclick="navigateTo('v_ask_inv')">完成授權支付</button>
+    </div>
+
+    <div id="v_cash" class="screen">
+        <h2>現金繳費機</h2>
+        <div class="price-hero" id="cashRem" style="color:var(--gold);">$0</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <button class="cta-btn" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="addMoney(100)">💵 $100</button>
+            <button class="cta-btn" style
+   ="background: rgba(255, 255, 255 ,0.1); color: #fff;" onclick ="addMoney(10) "> 💷 $10
+   <button class="cta-btn" style
+
+="background: rgba(255, 255, 255 ,0.1); color: #fff;" onclick ="addMoney(5) ">💸 $5
+
+</button>
+
+</button>
+            <button class="cta-btn" style="background:rgba(255,255,255,0.1); color:#fff;" onclick="addMoney(50)">🪙 $50</button>
+        </div>
+        <button id="cashBtn" class="cta-btn" style="margin-top:auto;" disabled onclick="navigateTo('v_ask_inv')">確認支付</button>
+    </div>
+
+    <div id="v_ask_inv" class="screen">
+        <div style="text-align:center; margin-top:50px;">
+            <div style="font-size:80px;">🧾</div>
+            <h2>支付成功</h2>
+            <div class="subtitle">是否需要列印正式明細發票？</div>
+        </div>
+        <button class="cta-btn" onclick="finishFlow(true)">列印發票明細</button>
+        <button class="cta-btn" style="background:none; border:1px solid rgba(255,255,255,0.1); color:#fff;" onclick="finishFlow(false)">不需要，直接離場</button>
+    </div>
+
+    <div id="v_finish" class="screen">
+        <div style="text-align:center; margin-top:20px;">
+            <h2 style="color:var(--success);">謝謝光臨</h2>
+            <div class="subtitle" id="f_sub">交易完成，祝您~ 旅途愉快、萬事如意</div>
+        </div>
+        <div id="invoice_wrap" style="display:none;">
+            <div class="invoice-paper">
+                <div style="text-align:center; font-weight:900; border-bottom:2px solid #000; margin-bottom:10px; padding-bottom:5px;">星河智慧停車發票</div>
+                <div class="inv-row"><span>發票號碼</span><b id="inv_no">SR-10100000</b></div>
+                <div class="inv-row"><span>車牌號碼</span><span id="inv_plate"></span></div>
+                <div class="inv-row"><span>入場時間</span><span id="inv_in" style="font-size:10px;"></span></div>
+                <div class="inv-row"><span>出場時間</span><span id="inv_out" style="font-size:10px;"></span></div>
+                <div class="inv-row"><span>繳費方式</span><span id="inv_pay"></span></div>
+                <div class="inv-row" style="border-top:2px solid #000; margin-top:10px; padding-top:5px;"><span>繳費金額</span><b>$<span id="inv_amt"></span></b></div>
+                <div style="text-align:center; font-size:9px; margin-top:15px; color:#666;">10 秒後自動返回首頁</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let u = { isVip: false, plate: "", fee: 0, paid: 0, tIn: "", tOut: "", payType: "", hr: 0 };
+    let stack = ['v_start']; // 路徑追蹤
+
+    window.onload = () => {
+        const n = new Date();
+        document.getElementById('tIn').value = new Date(n - 7200000).toISOString().slice(0, 16);
+        document.getElementById('tOut').value = n.toISOString().slice(0, 16);
+    };
+
+    function navigateTo(id) { stack.push(id); render(id); }
+    function goBack() { if(stack.length > 1) { stack.pop(); render(stack[stack.length-1]); } }
+    function render(id) {
+        document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+        document.getElementById(id).style.display = 'flex';
+        // 智能顯示按鈕
+        document.getElementById('bBtn').style.visibility = (stack.length > 1 && id !== 'v_finish') ? 'visible' : 'hidden';
+        document.getElementById('hBtn').style.visibility = (id !== 'v_start' && id !== 'v_finish') ? 'visible' : 'hidden';
+    }
+
+    function handleLogin() {
+        const acc = document.getElementById('lAcc').value;
+        const pwd = document.getElementById('lPwd').value;
+        if(!acc || !pwd) return alert("請輸入完整帳密");
+        u.isVip = true;
+        navigateTo('v_main');
+    }
+
+    function audit() {
+        const p = document.getElementById('plateNo').value.trim();
+        if(!p) return alert("請輸入車牌");
+        u.plate = p; u.tIn = document.getElementById('tIn').value; u.tOut = document.getElementById('tOut').value;
+        u.hr = Math.max(1, Math.ceil((new Date(u.tOut) - new Date(u.tIn)) / 3600000));
+        u.fee = u.isVip ? Math.round(u.hr * 30 * 0.75) : u.hr * 30;
+        document.getElementById('dispPlate').innerText = u.plate;
+        document.getElementById('dispIn').innerText = u.tIn.replace('T', ' ');
+        document.getElementById('dispOut').innerText = u.tOut.replace('T', ' ');
+        document.getElementById('dispHr').innerText = u.hr + " 小時";
+        document.getElementById('dispRate').innerText = u.isVip ? "尊榮會員 (75折)" : "一般訪客";
+        document.getElementById('finalPrice').innerText = "$" + u.fee;
+        document.getElementById('cTotal').innerText = u.fee;
+        navigateTo('v_bill');
+    }
+
+    function validateCredit() {
+        const name = document.getElementById('cName').value.trim();
+        const no = document.getElementById('cNo').value.trim();
+        document.getElementById('creditSubmit').disabled = (name === "" || no.length < 16);
+    }
+
+    function initCash() { u.paid = 0; updateCash(); navigateTo('v_cash'); }
+    function addMoney(a) { u.paid += a; updateCash(); }
+    function updateCash() {
+        let r = u.fee - u.paid;
+        document.getElementById('cashRem').innerText = "$" + (r > 0 ? r : 0);
+        document.getElementById('cashBtn').disabled = u.paid < u.fee;
+    }
+
+    function finishFlow(print) {
+        navigateTo('v_finish');
+        if(print) {
+            document.getElementById('invoice_wrap').style.display = 'block';
+            document.getElementById('inv_no').innerText = "SR-" + Math.floor(10000000 + Math.random() * 90000000);
+            document.getElementById('inv_plate').innerText = u.plate;
+            document.getElementById('inv_in').innerText = u.tIn.replace('T', ' ');
+            document.getElementById('inv_out').innerText = u.tOut.replace('T', ' ');
+            document.getElementById('inv_pay').innerText = u.payType + "支付";
+            document.getElementById('inv_amt').innerText = u.fee;
+            setTimeout(() => location.reload(), 10000);
+        } else {
+            document.getElementById('f_sub').innerText = "交易完成，謝謝光臨！";
+            setTimeout(() => location.reload(), 3000);
+        }
+    }
+</script>
+</body>
+</html>
